@@ -121,6 +121,7 @@ final class SocketFileMessageHandler implements MessageHandlerInterface, Message
                                 break;
                             }
 
+                            /** @psalm-suppress TaintedInput Only allowed message classes are unserialized. */
                             $message = \unserialize($data, ['allowed_classes' => $this->allowedClasses]);
 
                             if ($message instanceof \__PHP_Incomplete_Class) {

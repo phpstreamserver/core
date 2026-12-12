@@ -77,7 +77,7 @@ trait MessageBusTrait
     {
         $data = '';
         while (\strlen($data) < $length) {
-            /** @psalm-suppress InvalidArgument */
+            /** @psalm-suppress ArgumentTypeCoercion */
             $chunk = $socket->read(limit: $length - \strlen($data), cancellation: $cancellation);
             if ($chunk === null) {
                 throw new SocketException(\sprintf('Socket closed after receiving %d of %d expected bytes', \strlen($data), $length));

@@ -111,6 +111,7 @@ final class ExecutableWorker extends SupervisedWorker
     {
         $envVars = [...\getenv(), ...$_ENV];
         CloseOnExec::set();
+        /** @psalm-suppress TaintedInput */
         \pcntl_exec($path, $args, $envVars);
 
         exit(1);

@@ -79,6 +79,7 @@ final class SocketFileMessageBus implements GracefulMessageBusInterface
                     throw new StreamException('Socket closed before receiving message bus response');
                 }
 
+                /** @psalm-suppress TaintedInput The response comes from the master process. */
                 $response = \unserialize($data);
                 \assert($response instanceof MessageBusResponse);
 

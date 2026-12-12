@@ -182,7 +182,7 @@ final class MasterProcess
             \fclose($daemonSocket);
             \stream_set_timeout($parentSocket, self::DAEMON_WAIT_TIMEOUT_SECONDS);
             $result = \fread($parentSocket, 1) ?: "\x01";
-            $isTimedOut = \stream_get_meta_data($parentSocket)['timed_out'];
+            $isTimedOut = \stream_get_meta_data($parentSocket)['timed_out'] ?? false;
             \fclose($parentSocket);
 
             if ($isTimedOut) {

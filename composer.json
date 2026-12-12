@@ -19,6 +19,8 @@
         "ext-pcntl": "*",
         "ext-posix": "*",
         "ext-ffi": "*",
+        "ext-filter": "*",
+        "ext-mbstring": "*",
         "amphp/amp": "^3.0",
         "amphp/byte-stream": "^2.1",
         "amphp/pipeline": "^1.2",
