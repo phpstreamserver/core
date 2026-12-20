@@ -13,6 +13,7 @@ final class StreamFileno
 {
     private const PHP_STREAM_AS_FD = 1;
     private const PHP_STREAM_AS_FD_FOR_SELECT = 3;
+    private const PHP_STREAM_CAST = \PHP_VERSION_ID >= 80600 ? 'php_stream_cast' : '_php_stream_cast';
 
     // https://github.com/chopins/ffi-ext/blob/master/src/php.h
     private const CDEF = <<<'CDEF'
@@ -63,14 +64,14 @@ final class StreamFileno
         void *zend_fetch_resource2(zend_resource *res, const char *resource_type_name, int resource_type1, int resource_type2);
         int php_file_le_stream(void);
         int php_file_le_pstream(void);
-        int _php_stream_cast(php_stream *stream, int castas, void **ret, int show_err);
+        int %s(php_stream *stream, int castas, void **ret, int show_err);
     CDEF;
 
     private static \FFI $ffi;
 
     private static function ffi(): \FFI
     {
-        return self::$ffi ??= \FFI::cdef(self::CDEF);
+        return self::$ffi ??= \FFI::cdef(\sprintf(self::CDEF, self::PHP_STREAM_CAST));
     }
 
     public static function get(mixed $resource): int|null
@@ -95,7 +96,7 @@ final class StreamFileno
             $castTypeList = [self::PHP_STREAM_AS_FD, self::PHP_STREAM_AS_FD_FOR_SELECT];
             foreach ($castTypeList as $castType) {
                 $filenoCData->cdata = -1;
-                $status = self::ffi()->_php_stream_cast($phpStream, $castType, self::ffi()->cast('void *', \FFI::addr($filenoCData)), 0);
+                $status = self::ffi()->{self::PHP_STREAM_CAST}($phpStream, $castType, self::ffi()->cast('void *', \FFI::addr($filenoCData)), 0);
                 if ($status === 0 && $filenoCData->cdata >= 0) {
                     return $filenoCData->cdata;
                 }
