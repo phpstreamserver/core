@@ -75,7 +75,7 @@ final class Server
         $this->workerFactories = [];
         unset($this->pidFile, $this->socketFile);
 
-        return (new ConsoleApplication())->run($context, $_SERVER['argv'] ?? []);
+        return (new ConsoleApplication($_SERVER['argv'] ?? []))->run($context);
     }
 
     public static function getVersion(): string

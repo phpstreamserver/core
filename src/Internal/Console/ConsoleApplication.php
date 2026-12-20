@@ -25,19 +25,17 @@ use function PHPStreamServer\Core\getStartFile;
 final readonly class ConsoleApplication
 {
     /**
-     * @var list<string>
-     */
-    private array $argv;
-
-    /**
      * @param list<string> $argv
      */
-    public function run(CommandContext $context, array $argv): int
+    public function __construct(private array $argv)
+    {
+    }
+
+    public function run(CommandContext $context): int
     {
         // UvDriver calls ob_start() during initialization, which PHP forbids inside the output handler.
         EventLoop::getDriver();
 
-        $this->argv = $argv;
         $currentCommand = $this->getCurrentCommand();
         $allRegisteredCommands = self::getAllRegisteredCommands($context->getPlugins());
         $command = $currentCommand !== null ? ($allRegisteredCommands[$currentCommand] ?? null) : null;
