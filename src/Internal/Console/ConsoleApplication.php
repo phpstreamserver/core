@@ -15,6 +15,7 @@ use PHPStreamServer\Core\Exception\ServerIsRunning;
 use PHPStreamServer\Core\MessageBus\MessageBusException;
 use PHPStreamServer\Core\Plugin\Plugin;
 use PHPStreamServer\Core\Server;
+use Revolt\EventLoop;
 
 use function PHPStreamServer\Core\getStartFile;
 
@@ -33,6 +34,9 @@ final readonly class ConsoleApplication
      */
     public function run(CommandContext $context, array $argv): int
     {
+        // UvDriver calls ob_start() during initialization, which PHP forbids inside the output handler.
+        EventLoop::getDriver();
+
         $this->argv = $argv;
         $currentCommand = $this->getCurrentCommand();
         $allRegisteredCommands = self::getAllRegisteredCommands($context->getPlugins());
